@@ -10,6 +10,7 @@ $EM_CONF[$_EXTKEY] = [
         'depends' =>
             [
                 'typo3' => '13.4.15-14.3.99',
+                'fluid_styled_content' => '13.4.0-14.3.99'
             ],
     ],
     'autoload'       => [
