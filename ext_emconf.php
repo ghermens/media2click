@@ -20,5 +20,5 @@ $EM_CONF[$_EXTKEY] = [
             ],
     ],
     'state'          => 'stable',
-    'version'        => '14.4.3',
+    'version'        => '14.5.0',
 ];
