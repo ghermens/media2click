@@ -37,6 +37,5 @@ plugin {
 
     #cat=plugin.media2click/file/c; type=string; label=Path of Fluid Layouts for media2click placeholder
     layoutRootPath =
-
   }
 }

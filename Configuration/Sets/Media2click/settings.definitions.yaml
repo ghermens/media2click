@@ -41,12 +41,12 @@ settings:
   plugin.media2click.privacyPid:
     label: 'UID of Privacy Statement page'
     category: Media2Click
-    type: int
+    type: page
     default: 0
   plugin.media2click.storagePid:
     label: 'UID of storage page for activatable hosts'
     category: Media2Click
-    type: int
+    type: page
     default: 0
   plugin.media2click.templateRootPath:
     label: 'Path of Fluid Templates for media2click placeholder'
