@@ -9,30 +9,30 @@ defined('TYPO3') || die;
 ExtensionManagementUtility::addTCAcolumns(
     'tt_content',
     [
-        'tx_media2click_iframe_src' => [
+        'tx_media2click_iframe_src'   => [
             'exclude' => false,
-            'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_iframe_src',
-            'config' => [
-                'type' => 'link',
-                'behaviour' => [
+            'label'   => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_iframe_src',
+            'config'  => [
+                'type'         => 'link',
+                'behaviour'    => [
                     'allowLanguageSynchronization' => true,
                 ],
-                'required' => true,
+                'required'     => true,
                 'allowedTypes' => ['url'],
-                'appearance' => [
+                'appearance'   => [
                     'allowedOptions' => [],
-                    'browserTitle' => 'iFrame URI',
+                    'browserTitle'   => 'iFrame URI',
                 ],
             ],
         ],
         'tx_media2click_iframe_ratio' => [
-            'exclude' => false,
-            'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_iframe_ratio',
-            'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
+            'exclude'  => false,
+            'label'    => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_iframe_ratio',
+            'config'   => [
+                'type'          => 'select',
+                'renderType'    => 'selectSingle',
                 'dbFieldLength' => 16,
-                'items' => [
+                'items'         => [
                     ['label' => '21:9', 'value' => '219'],
                     ['label' => '16:9', 'value' => '169'],
                     ['label' => '3:2', 'value' => '32'],
@@ -51,55 +51,55 @@ ExtensionManagementUtility::addTCAcolumns(
                     ],
                     [
                         'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_iframe_ratio.fixed',
-                        'value' => 'fixed'
+                        'value' => 'fixed',
                     ],
                 ],
-                'default' => '169',
-                'behaviour' => [
+                'default'       => '169',
+                'behaviour'     => [
                     'allowLanguageSynchronization' => true,
                 ],
             ],
             'onChange' => 'reload',
         ],
-        'tx_media2click_content' => [
+        'tx_media2click_content'      => [
             'exclude' => false,
-            'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_content',
-            'config' => [
-                'type' => 'inline',
-                'allowed' => 'tt_content',
-                'foreign_table' => 'tt_content',
-                'foreign_field' => 'tx_media2click_parentid',
-                'foreign_sortby' => 'sorting',
+            'label'   => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_content',
+            'config'  => [
+                'type'                 => 'inline',
+                'allowed'              => 'tt_content',
+                'foreign_table'        => 'tt_content',
+                'foreign_field'        => 'tx_media2click_parentid',
+                'foreign_sortby'       => 'sorting',
                 'foreign_match_fields' => [
                     'colPos' => '1962587',
                 ],
-                'appearance' => [
-                    'collapseAll' => true,
-                    'expandSingle' => true,
-                    'newRecordLinkAddTitle' => true,
-                    'levelLinksPosition' => 'both',
-                    'useSortable' => true,
+                'appearance'           => [
+                    'collapseAll'                     => true,
+                    'expandSingle'                    => true,
+                    'newRecordLinkAddTitle'           => true,
+                    'levelLinksPosition'              => 'both',
+                    'useSortable'                     => true,
                     'showPossibleLocalizationRecords' => true,
-                    'showAllLocalizationLink' => true,
-                    'showSynchronizationLink' => true,
-                    'enabledControls' => [
-                        'info' => false,
-                        'new' => true,
+                    'showAllLocalizationLink'         => true,
+                    'showSynchronizationLink'         => true,
+                    'enabledControls'                 => [
+                        'info'     => false,
+                        'new'      => true,
                         'dragdrop' => true,
-                        'sort' => true,
-                        'hide' => true,
-                        'delete' => true,
+                        'sort'     => true,
+                        'hide'     => true,
+                        'delete'   => true,
                         'localize' => true,
                     ],
                 ],
-                'behaviour' => [
+                'behaviour'            => [
                     'allowLanguageSynchronization' => true,
                 ],
-                'overrideChildTca' => [
+                'overrideChildTca'     => [
                     'columns' => [
                         'colPos' => [
                             'config' => [
-                                'type' => 'none',
+                                'type'       => 'none',
                                 'renderType' => '',
                             ],
                         ],
@@ -107,27 +107,27 @@ ExtensionManagementUtility::addTCAcolumns(
                 ],
             ],
         ],
-        'tx_media2click_host' => [
+        'tx_media2click_host'         => [
             'exclude' => false,
-            'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_host',
-            'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'tx_media2click_domain_model_host',
+            'label'   => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_host',
+            'config'  => [
+                'type'                => 'select',
+                'renderType'          => 'selectSingle',
+                'foreign_table'       => 'tx_media2click_domain_model_host',
                 'foreign_table_where' => 'AND {#tx_media2click_domain_model_host}.{#sys_language_uid} IN(-1,0) ORDER BY title',
-                'behaviour' => [
+                'behaviour'           => [
                     'allowLanguageSynchronization' => true,
                 ],
-                'default' => 0,
+                'default'             => 0,
             ],
         ],
-        'tx_media2click_security' => [
-            'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_security',
+        'tx_media2click_security'     => [
+            'label'  => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_security',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
+                'type'          => 'select',
+                'renderType'    => 'selectSingle',
                 'dbFieldLength' => 7,
-                'items' => [
+                'items'         => [
                     [
                         'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:tt_content.tx_media2click_security.sandbox',
                         'value' => 'sandbox',
@@ -141,8 +141,8 @@ ExtensionManagementUtility::addTCAcolumns(
                         'value' => 'free',
                     ],
                 ],
-                'default' => 'sandbox',
-                'behaviour' => [
+                'default'       => 'sandbox',
+                'behaviour'     => [
                     'allowLanguageSynchronization' => true,
                 ],
             ],
@@ -157,17 +157,17 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:media2click_iframe',
         'value' => 'media2click_iframe',
-        'icon' => 'tx-media2click-ce-iframe',
+        'icon'  => 'tx-media2click-ce-iframe',
         'group' => 'special',
     ],
     'div',
-    'after'
+    'after',
 );
 
 $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['media2click_iframe'] = 'tx-media2click-ce-iframe';
 
 $GLOBALS['TCA']['tt_content']['types']['media2click_iframe'] = [
-    'showitem' => '
+    'showitem'         => '
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
             --palette--;;general,
             --palette--;;headers,
@@ -191,9 +191,9 @@ $GLOBALS['TCA']['tt_content']['types']['media2click_iframe'] = [
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
     ',
     'columnsOverrides' => [
-        'image' => [
+        'image'       => [
             'config' => [
-                'maxitems' => 1,
+                'maxitems'         => 1,
                 'overrideChildTca' => [
                     'types' => [
                         FileType::IMAGE->value => [
@@ -227,17 +227,17 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => 'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:media2click_content',
         'value' => 'media2click_content',
-        'icon' => 'tx-media2click-ce-content',
+        'icon'  => 'tx-media2click-ce-content',
         'group' => 'special',
     ],
     'media2click_iframe',
-    'after'
+    'after',
 );
 
 $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['media2click_content'] = 'tx-media2click-ce-content';
 
 $GLOBALS['TCA']['tt_content']['types']['media2click_content'] = [
-    'showitem' => '
+    'showitem'         => '
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
             --palette--;;general,
             --palette--;;headers,
@@ -263,9 +263,9 @@ $GLOBALS['TCA']['tt_content']['types']['media2click_content'] = [
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
     ',
     'columnsOverrides' => [
-        'image' => [
+        'image'                  => [
             'config' => [
-                'maxitems' => 1,
+                'maxitems'         => 1,
                 'overrideChildTca' => [
                     'types' => [
                         FileType::IMAGE->value => [
@@ -275,7 +275,7 @@ $GLOBALS['TCA']['tt_content']['types']['media2click_content'] = [
                 ],
             ],
         ],
-        'pi_flexform' => [
+        'pi_flexform'            => [
             'displayCond' => [
                 'AND' => [
                     'FIELD:tx_media2click_iframe_ratio:=:fixed',
@@ -292,14 +292,13 @@ ExtensionManagementUtility::addPiFlexFormValue(
 );
 
 
-
 // List plugin
 ExtensionUtility::registerPlugin(
     'media2click',
     'List',
     'LLL:EXT:media2click/Resources/Private/Language/locallang_db.xlf:plugin.list',
     'tx-media2click-icon',
-    'special'
+    'special',
 );
 
 $GLOBALS['TCA']['tt_content']['types']['media2click_list'] = [
@@ -318,13 +317,13 @@ $GLOBALS['TCA']['tt_content']['types']['media2click_list'] = [
     --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:categories, categories,
     --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:notes,
         rowDescription,
-    --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,'
+    --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,',
 ];
 
 ExtensionManagementUtility::addPiFlexFormValue(
     '*',
     'FILE:EXT:media2click/Configuration/FlexForms/PluginList.xml',
-    'media2click_list'
+    'media2click_list',
 );
 
 $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['media2click_list'] = 'tx-media2click-icon';
